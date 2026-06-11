@@ -1,0 +1,63 @@
+<!-- 首页布局文件 -->
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-header">
+      <text class="stats-title">本月收支统计</text>
+      <view class="add-btn" bindtap="goToAdd">+</view>
+    </view>
+    <view class="stats-content">
+      <view class="stat-item expense">
+        <text class="stat-label">支出</text>
+        <text class="stat-value">-¥{{totalExpense}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item income">
+        <text class="stat-label">收入</text>
+        <text class="stat-value">+¥{{totalIncome}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表区域 -->
+  <view class="records-area">
+    <text class="area-title">记账记录</text>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{records.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无记账记录</text>
+      <text class="empty-hint">点击右上角 + 开始记账</text>
+    </view>
+
+    <!-- 记录列表 -->
+    <view class="record-list" wx:else>
+      <view 
+        class="record-item" 
+        wx:for="{{records}}" 
+        wx:key="id"
+        bindlongpress="deleteRecord"
+        data-id="{{item.id}}"
+      >
+        <!-- 分类图标 -->
+        <view class="record-icon">
+          {{getCategoryIcon(item.category)}}
+        </view>
+        
+        <!-- 记录信息 -->
+        <view class="record-info">
+          <view class="record-category">{{item.category}}</view>
+          <view class="record-detail">
+            <text class="record-date">{{item.date}}</text>
+            <text class="record-remark" wx:if="{{item.remark}}">· {{item.remark}}</text>
+          </view>
+        </view>
+        
+        <!-- 金额 -->
+        <view class="record-amount {{item.type}}">
+          {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,183 @@
+/* 记账页面样式文件 */
+
+/* 容器 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  padding: 30rpx;
+  padding-bottom: 60rpx;
+}
+
+/* 类型选择器 */
+.type-selector {
+  display: flex;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+}
+
+.type-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.type-option.active.expense {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+}
+
+.type-option.active.income {
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+}
+
+.type-option.inactive {
+  opacity: 0.6;
+}
+
+.type-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.type-text {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 输入卡片 */
+.input-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.input-title {
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 20rpx;
+}
+
+/* 金额输入 */
+.amount-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.amount-input {
+  flex: 1;
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #333;
+  border: none;
+  outline: none;
+}
+
+/* 分类滚动 */
+.category-scroll {
+  white-space: nowrap;
+}
+
+.category-container {
+  display: inline-flex;
+  gap: 20rpx;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #f5f5f5;
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+  min-width: 100rpx;
+}
+
+.category-item.selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.category-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.category-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.category-item.selected .category-text {
+  color: #fff;
+}
+
+/* 备注输入 */
+.remark-input {
+  width: 100%;
+  font-size: 28rpx;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* 日期选择器 */
+.date-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.date-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.date-icon {
+  font-size: 32rpx;
+}
+
+/* 保存按钮 */
+.save-btn {
+  margin-top: 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
+}
+
+.save-text {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-right: 12rpx;
+}
+
+.save-icon {
+  font-size: 32rpx;
+  color: #667eea;
+}

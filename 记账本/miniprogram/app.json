@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/add/add"
+  ],
+  "window": {
+    "backgroundColor": "#f8f9fa",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#4a6cf7",
+    "navigationBarTitleText": "我的记账本",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

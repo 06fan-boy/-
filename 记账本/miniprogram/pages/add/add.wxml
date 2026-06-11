@@ -1,0 +1,84 @@
+<!-- 记账页面布局文件 -->
+<view class="container">
+  <!-- 类型选择区域 -->
+  <view class="type-selector">
+    <view 
+      class="type-option {{type === 'expense' ? 'active expense' : 'inactive'}}" 
+      bindtap="switchType" 
+      data-type="expense"
+    >
+      <text class="type-icon">💸</text>
+      <text class="type-text">支出</text>
+    </view>
+    <view 
+      class="type-option {{type === 'income' ? 'active income' : 'inactive'}}" 
+      bindtap="switchType" 
+      data-type="income"
+    >
+      <text class="type-icon">💰</text>
+      <text class="type-text">收入</text>
+    </view>
+  </view>
+
+  <!-- 金额输入区域 -->
+  <view class="input-card">
+    <view class="input-title">金额</view>
+    <view class="amount-wrapper">
+      <text class="currency">¥</text>
+      <input 
+        class="amount-input" 
+        type="digit" 
+        placeholder="0.00" 
+        value="{{amount}}" 
+        bindinput="inputAmount"
+      />
+    </view>
+  </view>
+
+  <!-- 分类选择区域 -->
+  <view class="input-card">
+    <view class="input-title">分类</view>
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category-container">
+        <view 
+          class="category-item {{category === item.name ? 'selected' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="name"
+          bindtap="selectCategory"
+          data-category="{{item.name}}"
+        >
+          <view class="category-icon">{{item.icon}}</view>
+          <view class="category-text">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 备注输入区域 -->
+  <view class="input-card">
+    <view class="input-title">备注</view>
+    <input 
+      class="remark-input" 
+      placeholder="添加备注（可选）" 
+      value="{{remark}}" 
+      bindinput="inputRemark"
+    />
+  </view>
+
+  <!-- 日期选择区域 -->
+  <view class="input-card">
+    <view class="input-title">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="selectDate">
+      <view class="date-picker">
+        <text class="date-value">{{date}}</text>
+        <text class="date-icon">📅</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn" bindtap="saveRecord">
+    <text class="save-text">保存记录</text>
+    <text class="save-icon">✓</text>
+  </view>
+</view>
